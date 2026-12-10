@@ -1,6 +1,5 @@
 package com.example.sosintervention;
 
-import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -48,17 +47,17 @@ public class DetailActivity extends AppCompatActivity {
     private MaterialButton btnRequestQuote;
 
     // L-ma3lumat li jbdna men l-Intent
-    private String expertNom;
-    private String expertSpecialite;
-    private String expertTarif;
-    private String expertTel;
-    private String expertEmail;
+    private String expertNom = "";
+    private String expertSpecialite = "";
+    private String expertTarif = "";
+    private String expertTel = "";
+    private String expertEmail = "";
     private double expertLat;
     private double expertLon;
-    private String expertDispo;
-    private int expertIconeResId;
-    private int position;
-    private int total;
+    private String expertDispo = "";
+    private int expertIconeResId = R.drawable.ic_expert_specialty;
+    private int position = 1;
+    private int total = 1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -83,7 +82,7 @@ public class DetailActivity extends AppCompatActivity {
         // 3ammar l-TextViews o l-ImageView b l-ma3lumat
         populateUi();
 
-        // Qad l-listeners dyal l-boutons
+        // Qad l-listeners dyal l-boutons b l-Intents l-mo2ammina
         setupActions();
     }
 
@@ -155,83 +154,96 @@ public class DetailActivity extends AppCompatActivity {
         tvEmail.setText(expertEmail);
     }
 
-    // Dala li kat7addad chno yw9a3 mli user ycliki 3la l-boutons
+    // Dala li kat7addad l-af3al dyal 3 boutons b l-Intents l-mo2ammina
     private void setupActions() {
-        // Bouton Appeler bach tfta7 tilifun b ra9m l-intervenant
+        // 1) Bouton "Appeler": Intent.ACTION_DIAL m3a Uri "tel:" + telephone
         btnCall.setOnClickListener(v -> {
-            if (expertTel == null || expertTel.trim().isEmpty()) {
+            if (expertTel.trim().isEmpty()) {
+                Toast.makeText(this, R.string.error_action_dial_unavailable, Toast.LENGTH_LONG).show();
                 return;
             }
             Intent dialIntent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + expertTel));
-            launchIntentSafely(dialIntent);
+            startImplicitIntentSafely(dialIntent, R.string.error_action_dial_unavailable);
         });
 
-        // Bouton Localiser bach tfta7 l-kharita f l-i7datiyat dyal l-intervenant
+        // 2) Bouton "Localiser": Intent.ACTION_VIEW m3a Uri geo:lat,lon?q=lat,lon(nom)
         btnLocate.setOnClickListener(v -> {
-            String geoUri = "geo:" + expertLat + "," + expertLon
+            Uri geoUri = Uri.parse("geo:" + expertLat + "," + expertLon
                     + "?q=" + expertLat + "," + expertLon
-                    + "(" + Uri.encode(expertNom) + ")";
-            Intent mapIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(geoUri));
-            launchIntentSafely(mapIntent);
+                    + "(" + Uri.encode(expertNom) + ")");
+            Intent mapIntent = new Intent(Intent.ACTION_VIEW, geoUri);
+            startImplicitIntentSafely(mapIntent, R.string.error_action_map_unavailable);
         });
 
-        // Bouton Demander un devis bach tfta7 l-email l l-intervenant
+        // 3) Bouton "Demander un devis": Intent.ACTION_SENDTO m3a mailto: o l-mawdo3 o nass m3amar
         btnRequestQuote.setOnClickListener(v -> {
-            String emailTarget = expertEmail != null ? expertEmail : "";
-            Intent emailIntent = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + emailTarget));
-            emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Demande de devis - " + expertSpecialite);
-            launchIntentSafely(emailIntent);
+            if (expertEmail.trim().isEmpty()) {
+                Toast.makeText(this, R.string.error_action_email_unavailable, Toast.LENGTH_LONG).show();
+                return;
+            }
+            Intent emailIntent = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + expertEmail));
+            // Ta3mar EXTRA_SUBJECT o EXTRA_TEXT b smiya o l-ikhtisas o l-imda2 Malek Khaloui
+            String subject = "Demande de devis - " + expertSpecialite + " (" + expertNom + ")";
+            String body = "Bonjour " + expertNom + ",\n\n"
+                    + "Je souhaite demander un devis pour une intervention en " + expertSpecialite + ".\n"
+                    + "Merci de me communiquer vos tarifs et disponibilités.\n\n"
+                    + "Cordialement,\n"
+                    + "Malek Khaloui";
+            emailIntent.putExtra(Intent.EXTRA_SUBJECT, subject);
+            emailIntent.putExtra(Intent.EXTRA_TEXT, body);
+            startImplicitIntentSafely(emailIntent, R.string.error_action_email_unavailable);
         });
     }
 
-    // Dala mosaa3ida bach n7allo ay Intent bla ma t-crashi l-app ila makanch app monasib
-    private void launchIntentSafely(Intent intent) {
-        try {
+    // Dala dyal l-aman: katf7as resolveActivity(getPackageManager()) != null 9bel ay startActivity
+    private void startImplicitIntentSafely(Intent intent, int errorMsgResId) {
+        if (intent.resolveActivity(getPackageManager()) != null) {
             startActivity(intent);
-        } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, R.string.app_name, Toast.LENGTH_SHORT).show();
+        } else {
+            // Ila makanch app li t9dar t3alaj had l-action, nbayno Toast wad7a l l-user
+            Toast.makeText(this, errorMsgResId, Toast.LENGTH_LONG).show();
         }
     }
 
-    // Dala li katjib String extra m3a 9ima iftiradiya ila kan null
-    private String getStringExtraSafe(Intent intent, String key, String defaultValue) {
+    // Dala li katjib String extra m3a 9ima farigha ila kan null
+    private String getStringExtraSafe(Intent intent, String key) {
         String value = intent.getStringExtra(key);
-        return value != null ? value : defaultValue;
+        return value != null ? value : "";
     }
 
-    // Dala li katkhrej taman b sa3a swa kan String wla ra9m
+    // Dala li katkhrej taman b sa3a swa kan String, double wla int
     private String extractTarif(Intent intent) {
-        Bundle extras = intent.getExtras();
-        if (extras == null || !extras.containsKey(MK_EXPERT_TARIF)) {
+        if (!intent.hasExtra(MK_EXPERT_TARIF)) {
             return "";
         }
-        Object rawTarif = extras.get(MK_EXPERT_TARIF);
-        if (rawTarif instanceof String) {
-            return (String) rawTarif;
+        String stringTarif = intent.getStringExtra(MK_EXPERT_TARIF);
+        if (stringTarif != null) {
+            return stringTarif;
         }
-        if (rawTarif instanceof Number) {
-            double tarifValue = ((Number) rawTarif).doubleValue();
-            if (tarifValue == (long) tarifValue) {
-                return ((long) tarifValue) + " DH / h";
+        double doubleTarif = intent.getDoubleExtra(MK_EXPERT_TARIF, Double.NaN);
+        if (!Double.isNaN(doubleTarif)) {
+            if (doubleTarif == (long) doubleTarif) {
+                return ((long) doubleTarif) + " DH / h";
             }
-            return tarifValue + " DH / h";
+            return doubleTarif + " DH / h";
+        }
+        int intTarif = intent.getIntExtra(MK_EXPERT_TARIF, Integer.MIN_VALUE);
+        if (intTarif != Integer.MIN_VALUE) {
+            return intTarif + " DH / h";
         }
         return "";
     }
 
-    // Dala li katkhrej 7alat l-wujud swa kanet Boolean wla String
+    // Dala li katkhrej 7alat l-wujud swa kanet String wla Boolean
     private String extractDispo(Intent intent) {
-        Bundle extras = intent.getExtras();
-        if (extras == null || !extras.containsKey(MK_EXPERT_DISPO)) {
+        if (!intent.hasExtra(MK_EXPERT_DISPO)) {
             return "";
         }
-        Object rawDispo = extras.get(MK_EXPERT_DISPO);
-        if (rawDispo instanceof Boolean) {
-            return (Boolean) rawDispo ? "Disponible" : "Indisponible";
+        String stringDispo = intent.getStringExtra(MK_EXPERT_DISPO);
+        if (stringDispo != null) {
+            return stringDispo;
         }
-        if (rawDispo instanceof String) {
-            return (String) rawDispo;
-        }
-        return "";
+        boolean boolDispo = intent.getBooleanExtra(MK_EXPERT_DISPO, false);
+        return boolDispo ? "Disponible" : "Indisponible";
     }
 }

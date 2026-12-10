@@ -12,4 +12,7 @@
     <string name="cd_specialty_icon">Icône de spécialité</string>
     <string name="cd_phone_icon">Icône téléphone</string>
     <string name="cd_email_icon">Icône email</string>
+    <string name="error_action_dial_unavailable">Impossible d\'effectuer l\'appel : aucune application téléphone disponible.</string>
+    <string name="error_action_map_unavailable">Impossible de localiser l\'intervenant : aucune application de cartographie disponible.</string>
+    <string name="error_action_email_unavailable">Impossible d\'envoyer un devis : aucune application de messagerie disponible.</string>
 </resources>
