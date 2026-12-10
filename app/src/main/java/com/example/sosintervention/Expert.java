@@ -1,100 +1,93 @@
 package com.example.sosintervention;
 
-// Classe temthal l-5abir (Expert) elli ya3mel tada5ol 3ajel f tatbi9 SOS Intervention
+import androidx.annotation.DrawableRes;
+
+// Class Expert: t-mathel kol 7irafi dyal t-tawari2 l-manziliya f Tounes
 public class Expert {
 
-    // Esm l-5abir l-kamel
-    private String nom;
+    // Esm l-expert w nou3 l-khedma w l-wilaya
+    private final String nom;
+    private final String specialite;
+    private final String ville;
 
-    // L-5tisas mta3 l-5abir (plombier, serrurier, telecom, tassli7 makinat 9ahwa...)
-    private String specialite;
+    // 7alet l-woujoud (disponible) w s-soum b d-dinar t-tounsi (DT)
+    private final boolean disponible;
+    private final double tarif;
 
-    // L-kelfa b sa3a b dinar tounisi (DT)
-    private double tarifHoraire;
+    // I7dathiyat GPS f Tounes (latitude w longitude)
+    private final double latitude;
+    private final double longitude;
 
-    // Noumrou t-tilifoun mta3 l-5abir
-    private String telephone;
+    // Ma3loumat l-ittisal (noumrou tilifoun w email) w l-icon
+    private final String telephone;
+    private final String email;
+    @DrawableRes
+    private final int iconResId;
 
-    // L-3onwan l-iliktrouni (email) mta3 l-5abir
-    private String email;
-
-    // I7dathiyat l-maw9e3 (latitude) 3al 5arita
-    private double latitude;
-
-    // I7dathiyat l-maw9e3 (longitude) 3al 5arita
-    private double longitude;
-
-    // Tbayen ken l-5abir mawjoud (true) walla machghoul (false)
-    private boolean estDisponible;
-
-    // L-mo3aref mta3 r-rasma (drawable) elli tmathel l-5tisas
-    private int iconeResId;
-
-    // Constructeur kamel bech na3tiw jami3 l-ma3loumat mta3 l-5abir wa9t l-incha2
+    // Constructeur bach n-3amrou kol ma3loumat l-expert marra wa7da
     public Expert(
             String nom,
             String specialite,
-            double tarifHoraire,
-            String telephone,
-            String email,
+            String ville,
+            boolean disponible,
+            double tarif,
             double latitude,
             double longitude,
-            boolean estDisponible,
-            int iconeResId
+            String telephone,
+            String email,
+            @DrawableRes int iconResId
     ) {
         this.nom = nom;
         this.specialite = specialite;
-        this.tarifHoraire = tarifHoraire;
-        this.telephone = telephone;
-        this.email = email;
+        this.ville = ville;
+        this.disponible = disponible;
+        this.tarif = tarif;
         this.latitude = latitude;
         this.longitude = longitude;
-        this.estDisponible = estDisponible;
-        this.iconeResId = iconeResId;
+        this.telephone = telephone;
+        this.email = email;
+        this.iconResId = iconResId;
     }
 
-    // Tarja3 esm l-5abir
+    // Getters bach na9raw ma3loumat l-expert men bara
     public String getNom() {
         return nom;
     }
 
-    // Tarja3 l-5tisas mta3 l-5abir
     public String getSpecialite() {
         return specialite;
     }
 
-    // Tarja3 soum s-sa3a b DT
-    public double getTarifHoraire() {
-        return tarifHoraire;
+    public String getVille() {
+        return ville;
     }
 
-    // Tarja3 noumrou t-tilifoun
-    public String getTelephone() {
-        return telephone;
+    public boolean isDisponible() {
+        return disponible;
     }
 
-    // Tarja3 l-email mta3 l-5abir
-    public String getEmail() {
-        return email;
+    public double getTarif() {
+        return tarif;
     }
 
-    // Tarja3 l-latitude mta3 l-maw9e3
     public double getLatitude() {
         return latitude;
     }
 
-    // Tarja3 l-longitude mta3 l-maw9e3
     public double getLongitude() {
         return longitude;
     }
 
-    // Tarja3 ken l-5abir disponible walla la
-    public boolean isEstDisponible() {
-        return estDisponible;
+    public String getTelephone() {
+        return telephone;
     }
 
-    // Tarja3 l-ID mta3 l-icon f res/drawable
-    public int getIconeResId() {
-        return iconeResId;
+    public String getEmail() {
+        return email;
+    }
+
+    @DrawableRes
+    public int getIconResId() {
+        return iconResId;
     }
 }

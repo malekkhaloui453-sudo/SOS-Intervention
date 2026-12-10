@@ -2,7 +2,6 @@ package com.example.sosintervention;
 
 import android.content.Context;
 import android.graphics.Color;
-import android.graphics.Paint;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,101 +11,75 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.cardview.widget.CardView;
 
-import java.util.List;
+import java.util.ArrayList;
+import java.util.Locale;
 
-// Adapter mta3 ListView bech na3rdhou lista mta3 l-5ubara2 b layout item_expert.xml
+// Adapter wa7ed li yarbot lista dyal les experts m3a l-ListView
 public class ExpertAdapter extends ArrayAdapter<Expert> {
 
-    // Constructeur ya5ou l-context w lista mta3 l-5ubara2
-    public ExpertAdapter(@NonNull Context context, @NonNull List<Expert> experts) {
+    // Constructeur yekhou el context w el ArrayList eli bech n-affichiwha
+    public ExpertAdapter(@NonNull Context context, @NonNull ArrayList<Expert> experts) {
         super(context, 0, experts);
+    }
+
+    // ViewHolder bach n-sarr3ou l-affichage w ma n-3awdouch findViewById kol marra
+    private static class ViewHolder {
+        ImageView ivIcon;
+        TextView tvNom;
+        TextView tvSpecialiteVille;
+        TextView tvContact;
+        TextView tvGps;
+        TextView tvTarif;
+        TextView tvStatut;
     }
 
     @NonNull
     @Override
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
-        final View rowView;
-        final ViewHolder holder;
+        ViewHolder holder;
 
-        // Ken l-view ma t3amletch men 9bal, nsawwrouha men item_expert.xml w nkhaznou l-views f ViewHolder
+        // Idha el view jdida, n-inflatiha men item_expert.xml w n-khabbiw les vues f ViewHolder
         if (convertView == null) {
-            rowView = LayoutInflater.from(getContext()).inflate(R.layout.item_expert, parent, false);
-            holder = new ViewHolder(rowView);
-            rowView.setTag(holder);
+            convertView = LayoutInflater.from(getContext()).inflate(R.layout.item_expert, parent, false);
+            holder = new ViewHolder();
+            holder.ivIcon = convertView.findViewById(R.id.ivExpertIcon);
+            holder.tvNom = convertView.findViewById(R.id.tvExpertNom);
+            holder.tvSpecialiteVille = convertView.findViewById(R.id.tvExpertSpecialiteVille);
+            holder.tvContact = convertView.findViewById(R.id.tvExpertContact);
+            holder.tvGps = convertView.findViewById(R.id.tvExpertGps);
+            holder.tvTarif = convertView.findViewById(R.id.tvExpertTarif);
+            holder.tvStatut = convertView.findViewById(R.id.tvExpertStatut);
+            convertView.setTag(holder);
         } else {
-            // Nsta3mlou l-ViewHolder l-9dim wa9t l-recycling mta3 ListView
-            rowView = convertView;
-            holder = (ViewHolder) rowView.getTag();
+            holder = (ViewHolder) convertView.getTag();
         }
 
-        // Njibou l-5abir l-mawjoud f hal position
+        // Njibou l-expert li f had el position w n-3ammrou bih el UI
         Expert expert = getItem(position);
-        if (expert == null) {
-            return rowView;
-        }
+        if (expert != null) {
+            holder.ivIcon.setImageResource(expert.getIconResId());
+            holder.tvNom.setText(expert.getNom());
+            holder.tvSpecialiteVille.setText(expert.getSpecialite() + " - " + expert.getVille());
+            holder.tvContact.setText(expert.getTelephone() + " | " + expert.getEmail());
+            holder.tvGps.setText(String.format(
+                    Locale.US,
+                    "GPS: %.4f, %.4f",
+                    expert.getLatitude(),
+                    expert.getLongitude()
+            ));
+            holder.tvTarif.setText(String.format(Locale.US, "%.0f DT", expert.getTarif()));
 
-        // N3abbiw l-icon mta3 l-5tisas, l-esm, w l-5tisas
-        holder.ivSpecialiteIcon.setImageResource(expert.getIconeResId());
-        holder.tvNomExpert.setText(expert.getNom());
-        holder.tvSpecialite.setText(expert.getSpecialite());
-
-        // Nsawwgou s-soum b DT/h (bela fawassel zayda ken 3adad s7i7)
-        double tarif = expert.getTarifHoraire();
-        String tarifText = (tarif == (long) tarif)
-                ? ((long) tarif + " DT/h")
-                : (tarif + " DT/h");
-        holder.tvTarifHoraire.setText(tarifText);
-
-        // Nbadlou d-dwayra l-5adhra walla l-7amra 7asb ken l-5abir disponible walla la
-        if (expert.isEstDisponible()) {
-            holder.ivDisponibiliteDot.setImageResource(R.drawable.dot_green);
-        } else {
-            holder.ivDisponibiliteDot.setImageResource(R.drawable.dot_red);
-        }
-
-        // 9a3ida mta3 t-tazyin: ken mouch disponible w soumou akther men 50 DT/h
-        if (!expert.isEstDisponible() && expert.getTarifHoraire() > 50) {
-            // Nbadlou khalfiyet s-saff l-rmadi (LTGRAY) w s-soum l-a7mar mchatteb
-            if (rowView instanceof CardView) {
-                ((CardView) rowView).setCardBackgroundColor(Color.LTGRAY);
+            // N-baddlou l-loun w n-nass 7asb 7alet l-woujoud (disponible wala le)
+            if (expert.isDisponible()) {
+                holder.tvStatut.setText("Disponible");
+                holder.tvStatut.setTextColor(Color.parseColor("#2E7D32"));
             } else {
-                rowView.setBackgroundColor(Color.LTGRAY);
+                holder.tvStatut.setText("Indisponible");
+                holder.tvStatut.setTextColor(Color.parseColor("#C62828"));
             }
-            holder.tvTarifHoraire.setTextColor(Color.RED);
-            holder.tvTarifHoraire.setPaintFlags(holder.tvTarifHoraire.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-        } else {
-            // Nraj3ou l-khalfiya (TRANSPARENT), loun s-soum l-asli, w nna7iw t-tachtib bech l-recycling ma yfassedch l-3anasir l-o5rin
-            if (rowView instanceof CardView) {
-                ((CardView) rowView).setCardBackgroundColor(Color.TRANSPARENT);
-            } else {
-                rowView.setBackgroundColor(Color.TRANSPARENT);
-            }
-            holder.tvTarifHoraire.setTextColor(holder.defaultTarifColor);
-            holder.tvTarifHoraire.setPaintFlags(holder.tvTarifHoraire.getPaintFlags() & (~Paint.STRIKE_THRU_TEXT_FLAG));
         }
 
-        return rowView;
-    }
-
-    // Classe da5iliya tchedd l-references mta3 l-views bech n7assnou s-sor3a mta3 ListView
-    private static class ViewHolder {
-        final ImageView ivSpecialiteIcon;
-        final TextView tvNomExpert;
-        final TextView tvSpecialite;
-        final TextView tvTarifHoraire;
-        final ImageView ivDisponibiliteDot;
-        final int defaultTarifColor;
-
-        ViewHolder(@NonNull View itemView) {
-            ivSpecialiteIcon = itemView.findViewById(R.id.ivSpecialiteIcon);
-            tvNomExpert = itemView.findViewById(R.id.tvNomExpert);
-            tvSpecialite = itemView.findViewById(R.id.tvSpecialite);
-            tvTarifHoraire = itemView.findViewById(R.id.tvTarifHoraire);
-            ivDisponibiliteDot = itemView.findViewById(R.id.ivDisponibiliteDot);
-            // Nkhaznou loun s-soum l-asli men item_expert.xml bech nraj3ouh f else
-            defaultTarifColor = tvTarifHoraire.getCurrentTextColor();
-        }
+        return convertView;
     }
 }
