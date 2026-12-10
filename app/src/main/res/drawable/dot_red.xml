@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dwayra sghira 7amra tbayen elli l-5abir machghoul (mouch mawjoud) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+
+    <!-- Loun a7mar lil-7ala l-machghoula -->
+    <solid android:color="#FFD32F2F" />
+
+    <!-- 7ajm sghir 12dp 3la 12dp -->
+    <size
+        android:width="12dp"
+        android:height="12dp" />
+</shape>
