@@ -1,9 +1,12 @@
 package com.example.sosintervention;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -55,10 +58,16 @@ public class DetailActivity extends AppCompatActivity {
         TextView tvEmail = findViewById(R.id.tvDetailEmail);
         TextView tvGps = findViewById(R.id.tvDetailGps);
 
+        // N-jibbou references dyal t-tlatha boutons men XML
+        Button btnAppeler = findViewById(R.id.btnAppeler);
+        Button btnLocaliser = findViewById(R.id.btnLocaliser);
+        Button btnDevis = findViewById(R.id.btnDevis);
+
         ivIcon.setImageResource(iconResId);
         tvNom.setText(nom);
         tvSpecialiteVille.setText(specialite + " - " + ville);
-        tvPositionTotal.setText(String.format(Locale.US, "Expert %d / %d", position, total));
+        // N-affichiw l-header b tartib "Intervenant n°X sur Y"
+        tvPositionTotal.setText("Intervenant n°" + position + " sur " + total);
         tvStatutTarif.setText(String.format(
                 Locale.US,
                 "%s - %.0f DT",
@@ -68,5 +77,39 @@ public class DetailActivity extends AppCompatActivity {
         tvTel.setText("Tel : " + telephone);
         tvEmail.setText("Email : " + email);
         tvGps.setText(String.format(Locale.US, "GPS : %.4f, %.4f", latitude, longitude));
+
+        // Ki y-cliqui 3la "Appeler", n-7adhrou Intent ghir sari7 (implicite) ACTION_DIAL
+        btnAppeler.setOnClickListener(v -> {
+            Intent dialIntent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + telephone));
+            lancerIntentSecurise(dialIntent);
+        });
+
+        // Ki y-cliqui 3la "Localiser", n-7ellou l-maps b i7dathiyet GPS w esm l-expert
+        btnLocaliser.setOnClickListener(v -> {
+            Uri geoUri = Uri.parse("geo:" + latitude + "," + longitude
+                    + "?q=" + latitude + "," + longitude + "(" + Uri.encode(nom) + ")");
+            Intent mapIntent = new Intent(Intent.ACTION_VIEW, geoUri);
+            lancerIntentSecurise(mapIntent);
+        });
+
+        // Ki y-cliqui 3la "Demander un devis", n-7adhrou email pre-rempli b l-ma3loumat
+        btnDevis.setOnClickListener(v -> {
+            Intent emailIntent = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + email));
+            emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Demande de devis - " + specialite);
+            String corpsMessage = "Bonjour " + nom + ",\n\n"
+                    + "Je souhaite demander un devis pour une intervention en " + specialite + ".\n\n"
+                    + "Cordialement,\nMalek Khaloui";
+            emailIntent.putExtra(Intent.EXTRA_TEXT, corpsMessage);
+            lancerIntentSecurise(emailIntent);
+        });
+    }
+
+    // N-thabbtou elli famma application t-najjem t-7ell l-Intent 9bal ma n-ab3thouh
+    private void lancerIntentSecurise(Intent intent) {
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivity(intent);
+        } else {
+            Toast.makeText(this, "Aucune application compatible disponible.", Toast.LENGTH_SHORT).show();
+        }
     }
 }

@@ -2,6 +2,25 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Declaration dyal les intents li l-app t-najjem t-choufhom f Android 11+ (package visibility) -->
+    <queries>
+        <!-- Intent bach n-7ellou l-appel telephonique (ACTION_DIAL) -->
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+        <!-- Intent bach n-7ellou l-kharita w l-GPS (ACTION_VIEW geo) -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+        <!-- Intent bach n-ba3thou email (ACTION_SENDTO mailto) -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
