@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon mta3 ta9ni l-ittisalat (burj l-risal w mawjat l-chabaka) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- L-no9ta l-markaziya mta3 l-antena l-fou9 -->
+    <path
+        android:fillColor="#FF00897B"
+        android:pathData="M12,8c-1.1,0 -2,0.9 -2,2s0.9,2 2,2s2,-0.9 2,-2S13.1,8 12,8z" />
+
+    <!-- L-heikel l-ta7tani mta3 l-burj -->
+    <path
+        android:fillColor="#FF00897B"
+        android:pathData="M7.5,21h2l1,-3h3l1,3h2L13.5,12h-3L7.5,21zM11.1,16l0.9,-2.7l0.9,2.7H11.1z" />
+
+    <!-- Mawjat l-risal l-da5iliya 3al isar w l-imin -->
+    <path
+        android:pathData="M7.76,14.24A6,6 0 0,1 7.76,5.76"
+        android:strokeWidth="1.7"
+        android:strokeColor="#FF00897B"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M16.24,5.76A6,6 0 0,1 16.24,14.24"
+        android:strokeWidth="1.7"
+        android:strokeColor="#FF00897B"
+        android:strokeLineCap="round" />
+
+    <!-- Mawjat l-risal l-5arijiya l-kbar -->
+    <path
+        android:pathData="M5.28,16.72A9.5,9.5 0 0,1 5.28,3.28"
+        android:strokeWidth="1.7"
+        android:strokeColor="#FF00897B"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M18.72,3.28A9.5,9.5 0 0,1 18.72,16.72"
+        android:strokeWidth="1.7"
+        android:strokeColor="#FF00897B"
+        android:strokeLineCap="round" />
+</vector>
