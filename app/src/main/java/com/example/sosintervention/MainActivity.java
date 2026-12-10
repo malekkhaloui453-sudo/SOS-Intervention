@@ -1,5 +1,6 @@
 package com.example.sosintervention;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ListView;
 
@@ -15,6 +16,20 @@ import java.util.ArrayList;
 
 // Activity ra2isiya dyal ta6bi9 SOS Intervention
 public class MainActivity extends AppCompatActivity {
+
+    // Cles dyal Intent.putExtra kollhom yabdew b MK_
+    public static final String MK_EXPERT_NOM = "MK_EXPERT_NOM";
+    public static final String MK_EXPERT_SPECIALITE = "MK_EXPERT_SPECIALITE";
+    public static final String MK_EXPERT_VILLE = "MK_EXPERT_VILLE";
+    public static final String MK_EXPERT_DISPO = "MK_EXPERT_DISPO";
+    public static final String MK_EXPERT_TARIF = "MK_EXPERT_TARIF";
+    public static final String MK_EXPERT_LAT = "MK_EXPERT_LAT";
+    public static final String MK_EXPERT_LON = "MK_EXPERT_LON";
+    public static final String MK_EXPERT_TEL = "MK_EXPERT_TEL";
+    public static final String MK_EXPERT_EMAIL = "MK_EXPERT_EMAIL";
+    public static final String MK_EXPERT_ICONE = "MK_EXPERT_ICONE";
+    public static final String MK_POSITION = "MK_POSITION";
+    public static final String MK_TOTAL = "MK_TOTAL";
 
     // Les listes w l-adapter li bech n-khaddmou bihom f l-Activity
     private ArrayList<Expert> allExperts;
@@ -47,6 +62,34 @@ public class MainActivity extends AppCompatActivity {
 
         // Ki y-tbadel s-switch, n-baddlou el lista f nafs l-adapter w n-3aytou notifyDataSetChanged()
         switchDisponibles.setOnCheckedChangeListener((buttonView, isChecked) -> filtrerExperts(isChecked));
+
+        // Ki y-cliqui l-utilisateur 3la ay expert f l-ListView, n-7ellou DetailActivity b Intent sari7
+        listViewInterventions.setOnItemClickListener((parent, view, position, id) -> {
+            // N-jibbou l-expert li t-cliqua men l-lista l-ma3rouda 7aliyan
+            Expert expertClique = displayedExperts.get(position);
+
+            // N-7adhrou Intent sari7 (explicite) l DetailActivity
+            Intent intent = new Intent(MainActivity.this, DetailActivity.class);
+
+            // N-ba3thou kol les champs dyal l-expert b prefix MK_
+            intent.putExtra(MK_EXPERT_NOM, expertClique.getNom());
+            intent.putExtra(MK_EXPERT_SPECIALITE, expertClique.getSpecialite());
+            intent.putExtra(MK_EXPERT_VILLE, expertClique.getVille());
+            intent.putExtra(MK_EXPERT_DISPO, expertClique.isDisponible());
+            intent.putExtra(MK_EXPERT_TARIF, expertClique.getTarif());
+            intent.putExtra(MK_EXPERT_LAT, expertClique.getLatitude());
+            intent.putExtra(MK_EXPERT_LON, expertClique.getLongitude());
+            intent.putExtra(MK_EXPERT_TEL, expertClique.getTelephone());
+            intent.putExtra(MK_EXPERT_EMAIL, expertClique.getEmail());
+            intent.putExtra(MK_EXPERT_ICONE, expertClique.getIconResId());
+
+            // N-ba3thou l-position (1-based) w 3adad l-3anasir l-ma3rouda f l-lista
+            intent.putExtra(MK_POSITION, position + 1);
+            intent.putExtra(MK_TOTAL, displayedExperts.size());
+
+            // N-baddiw DetailActivity
+            startActivity(intent);
+        });
     }
 
     // Fonction t-3abbi ArrayList<Expert> b 14 experts f modon Tounes b kol anwa3hom
