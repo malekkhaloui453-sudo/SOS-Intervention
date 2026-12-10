@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">SOS Intervention</string>
+    <string name="rank_header_format">Intervenant n°%1$d sur %2$d</string>
+    <string name="label_hourly_rate">Tarif horaire</string>
+    <string name="label_availability">Disponibilité</string>
+    <string name="label_contact_info">Coordonnées</string>
+    <string name="label_phone">Téléphone</string>
+    <string name="label_email">Email</string>
+    <string name="action_call">Appeler</string>
+    <string name="action_locate">Localiser</string>
+    <string name="action_request_quote">Demander un devis</string>
+    <string name="cd_specialty_icon">Icône de spécialité</string>
+    <string name="cd_phone_icon">Icône téléphone</string>
+    <string name="cd_email_icon">Icône email</string>
 </resources>
